@@ -1,5 +1,6 @@
 /*
- * Fukushima palette for GTK. Named colours follow the libadwaita names, which
+ * Fukushima palette for GTK. It sets colours only, so widgets keep the shapes
+ * and fonts of the GTK theme. Named colours follow the libadwaita names, which
  * adw-gtk3 also reads. scripts/app-theme.py fills the double-brace tokens from the
  * current shell theme.
  */

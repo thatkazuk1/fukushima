@@ -50,8 +50,8 @@ ACCENTS = {
 }
 
 OUTPUTS = {
-    "gtk-3.0.css": ["gtk/palette.css.in", "gtk/shape.css.in"],
-    "gtk-4.0.css": ["gtk/palette.css.in", "gtk/shape.css.in"],
+    "gtk-3.0.css": ["gtk/palette.css.in"],
+    "gtk-4.0.css": ["gtk/palette.css.in"],
     "qt-colors.conf": ["qt/colors.conf.in"],
     "kitty.conf": ["kitty/fukushima.conf.in"],
     "wofi.css": ["wofi/style.css.in"],
