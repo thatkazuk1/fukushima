@@ -1,0 +1,9 @@
+# Fukushima palette for qt5ct and qt6ct. scripts/app-theme.py fills the tokens.
+# Order: WindowText, Button, Light, Midlight, Dark, Mid, Text, BrightText,
+# ButtonText, Base, Window, Shadow, Highlight, HighlightedText, Link,
+# LinkVisited, AlternateBase, NoRole, ToolTipBase, ToolTipText,
+# PlaceholderText, Accent (Qt 6 only).
+[ColorScheme]
+active_colors={{fg}}, {{tile}}, {{border}}, {{hover}}, {{base}}, {{hover}}, {{fg}}, {{bright}}, {{fg}}, {{base}}, {{window}}, #000000, {{accent}}, {{accent_fg}}, {{accent_lit}}, {{accent_deep}}, {{window}}, #000000, {{raised}}, {{fg}}, {{faint}}, {{accent}}
+inactive_colors={{fg}}, {{tile}}, {{border}}, {{hover}}, {{base}}, {{hover}}, {{fg}}, {{bright}}, {{fg}}, {{base}}, {{window}}, #000000, {{accent_dim}}, {{bright}}, {{accent_lit}}, {{accent_deep}}, {{window}}, #000000, {{raised}}, {{fg}}, {{faint}}, {{accent_dim}}
+disabled_colors={{faint}}, {{tile}}, {{border}}, {{hover}}, {{base}}, {{hover}}, {{faint}}, {{bright}}, {{faint}}, {{base}}, {{window}}, #000000, {{border}}, {{dim}}, {{accent_dim}}, {{accent_dim}}, {{window}}, #000000, {{raised}}, {{dim}}, {{faint}}, {{border}}

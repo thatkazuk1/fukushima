@@ -1,0 +1,38 @@
+/*
+ * Fukushima palette for GTK. Named colours follow the libadwaita names, which
+ * adw-gtk3 also reads. scripts/app-theme.py fills the double-brace tokens from the
+ * current shell theme.
+ */
+@define-color accent_color {{accent_lit}};
+@define-color accent_bg_color {{accent}};
+@define-color accent_fg_color {{accent_fg}};
+@define-color destructive_color {{accent_lit}};
+@define-color destructive_bg_color {{accent_deep}};
+@define-color destructive_fg_color {{accent_fg}};
+@define-color success_color {{green}};
+@define-color warning_color {{warning}};
+@define-color error_color {{accent_lit}};
+@define-color window_bg_color {{window}};
+@define-color window_fg_color {{fg}};
+@define-color view_bg_color {{base}};
+@define-color view_fg_color {{fg}};
+@define-color headerbar_bg_color {{raised}};
+@define-color headerbar_fg_color {{fg}};
+@define-color headerbar_border_color {{border}};
+@define-color headerbar_backdrop_color {{window}};
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.5);
+@define-color card_bg_color {{tile}};
+@define-color card_fg_color {{fg}};
+@define-color card_shade_color rgba(0, 0, 0, 0.5);
+@define-color dialog_bg_color {{tile}};
+@define-color dialog_fg_color {{fg}};
+@define-color popover_bg_color {{raised}};
+@define-color popover_fg_color {{fg}};
+@define-color sidebar_bg_color {{window}};
+@define-color sidebar_fg_color {{fg}};
+@define-color sidebar_backdrop_color {{window}};
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.5);
+@define-color secondary_sidebar_bg_color {{window}};
+@define-color secondary_sidebar_fg_color {{fg}};
+@define-color shade_color rgba(0, 0, 0, 0.5);
+@define-color scrollbar_outline_color {{border}};

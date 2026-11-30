@@ -1,5 +1,6 @@
 singleton Backlight Backlight.qml
 singleton Battery Battery.qml
+singleton AppTheme AppTheme.qml
 singleton BatteryAlerts BatteryAlerts.qml
 singleton Cava Cava.qml
 singleton Cliphist Cliphist.qml

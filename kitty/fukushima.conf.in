@@ -1,0 +1,36 @@
+# Fukushima palette for kitty. scripts/app-theme.py fills the tokens from the
+# current shell theme. kitty includes this file after colors-matugen.conf.
+background {{base}}
+foreground {{fg}}
+cursor {{accent_lit}}
+cursor_text_color {{base}}
+selection_background {{accent}}
+selection_foreground {{accent_fg}}
+url_color {{accent_lit}}
+
+# ANSI colours keep their meaning (red, green, ...). Blue follows the accent.
+color0  {{tile}}
+color8  {{faint}}
+color1  {{red}}
+color9  {{red_lit}}
+color2  {{green}}
+color10 {{green_lit}}
+color3  {{yellow}}
+color11 {{yellow_lit}}
+color4  {{accent}}
+color12 {{accent_lit}}
+color5  {{magenta}}
+color13 {{magenta_lit}}
+color6  {{cyan}}
+color14 {{cyan_lit}}
+color7  {{subtle}}
+color15 {{fg}}
+
+active_border_color {{accent}}
+inactive_border_color {{border}}
+bell_border_color {{accent_lit}}
+tab_bar_background {{base}}
+active_tab_background {{accent}}
+active_tab_foreground {{accent_fg}}
+inactive_tab_background {{raised}}
+inactive_tab_foreground {{dim}}

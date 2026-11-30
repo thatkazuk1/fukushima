@@ -59,7 +59,7 @@ This is a fork of amanhex's **Ukishima** (浮島, *"floating island"*) — the n
 
 ### Matching themes
 
-Optional dark themes for GTK3, GTK4, Qt5, Qt6, kitty and wofi. See [Themes for Other Apps](#themes-for-other-apps).
+Optional themes for GTK3, GTK4, Qt5, Qt6, kitty, wofi and Warp. Their accents follow the shell palette. See [Themes for Other Apps](#themes-for-other-apps).
 
 ## Preview
 
@@ -119,6 +119,7 @@ Actively developed. CI runs the pure-JS logic tests and `qmllint` on each push t
 | `nvibrant` | screen vibrance control |
 | `qt5ct`, `qt6ct` | the Qt theme |
 | `kitty`, `wofi` | the terminal and launcher themes |
+| `warp-terminal` | the Warp theme |
 | `fastfetch` | recoloured system readout (needs `~/.config/fastfetch/config.jsonc.in`) |
 | `hypridle` | idle / DPMS lock integration alongside the built-in keep-awake |
 
@@ -128,7 +129,7 @@ Actively developed. CI runs the pure-JS logic tests and `qmllint` on each push t
 - **[Hyprland](https://hypr.land)** — the Wayland compositor (developed on 0.56.1, works across recent 0.4x/0.5x). Talked to over `hyprctl` IPC.
 - **QML** — the entire shell; no compiled component and no build step.
 - **Bash** — the helper scripts under `scripts/`, started by Quickshell's `Process`.
-- **Python 3** — `scripts/wallcolors.py` (palettes) and `scripts/gcal.py` (Google Calendar).
+- **Python 3** — `scripts/wallcolors.py` (palettes), `scripts/app-theme.py` (themes for other apps) and `scripts/gcal.py` (Google Calendar).
 - **Node** — runs the pure-JS logic tests under `lib/` (not needed at runtime).
 
 ### Third-party Services
@@ -207,7 +208,9 @@ systemctl --user stop hyprpolkitagent
 
 ### Themes for Other Apps
 
-These themes use the fixed dark palette. They do not follow the wallpaper.
+The apps keep neutral surfaces and text: the dark colours, or the light colours when the shell is light. Only the accents follow the shell palette, so they change with the wallpaper in Dynamic mode. This covers buttons, selection, focus, the cursor, tabs, links and ANSI blue.
+
+The shell runs `scripts/app-theme.py` when an accent changes. The script writes the themes to `~/.cache/fukushima/themes`. Install each theme once with its build script.
 
 > **Warning:** each build script writes into `~/.config`. Back up your own files first.
 
@@ -217,6 +220,14 @@ These themes use the fixed dark palette. They do not follow the wallpaper.
 | `qt/build.sh` | writes `qt5ct.conf` and `qt6ct.conf`, and links the palette. |
 | `kitty/build.sh` | links the palette and adds an `include` line to `kitty.conf`. This palette overrides earlier colour files. |
 | `wofi/build.sh` | replaces `style.css` with a link, and sets `term=kitty` in the wofi config. |
+| `warp/build.sh` | writes `fukushima.yaml` to the Warp themes folder. Then select **Fukushima** in Warp under Settings > Appearance > Themes. |
+
+An open app gets a new accent at a different time:
+
+- kitty reloads its open windows.
+- wofi reads the theme at its next start.
+- The GTK file dialog changes at the next dialog. Restart other open GTK apps.
+- `qt5ct` and `qt6ct` get a rewrite of their config file, so that open Qt apps can reload.
 
 For Qt, install `qt5ct` and `qt6ct`. Add this line to your Hyprland config, then log in again:
 
@@ -305,7 +316,7 @@ just check
 ### State & Cache
 
 - **state:** `$XDG_STATE_HOME/fukushima` (default `~/.local/state/fukushima`) — flags, events, gamemode snapshot, and Google Calendar OAuth tokens under `gcal/` (0600). The wallpaper selection is in the sibling `~/.local/state/fukushima-wallpaper*` files.
-- **cache:** `$XDG_CACHE_HOME/fukushima` (default `~/.cache/fukushima`) — palette JSON and record thumbnails; wallpaper previews under `fukushima-wp-thumbs/`, clipboard previews under `cliphist-thumbs/`, weather location under `pill/`.
+- **cache:** `$XDG_CACHE_HOME/fukushima` (default `~/.cache/fukushima`) — palette JSON, the themes for other apps under `themes/`, and record thumbnails; wallpaper previews under `fukushima-wp-thumbs/`, clipboard previews under `cliphist-thumbs/`, weather location under `pill/`.
 
 ### Uninstalling
 
@@ -316,7 +327,8 @@ curl -fsSL https://raw.githubusercontent.com/thatkazuk1/fukushima/master/uninsta
 Removes the program files, all state (`~/.local/state/fukushima*`) and all caches (`~/.cache/fukushima*`, `~/.cache/cliphist-thumbs`, `~/.cache/pill`), and stops any running instance. It does not undo these items, so remove them yourself:
 
 - the `exec-once` line, the keybinds and the Qt `env` line in your Hyprland config
-- the theme links and config edits from the build scripts
+- the theme links and config edits from the build scripts (the links break when the cache is removed)
+- the Warp theme file, `~/.local/share/warp-terminal/themes/fukushima.yaml`
 - the packages that you added only for this shell
 
 If you removed another polkit agent, add its start line again.

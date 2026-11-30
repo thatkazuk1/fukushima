@@ -1,0 +1,45 @@
+/* Fukushima card for wofi. scripts/app-theme.py fills the double-brace tokens. */
+* { border: none; box-shadow: none; outline: none; }
+
+window {
+  font-family: "Lato", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 14px;
+  background-color: transparent;
+  color: {{fg}};
+}
+
+#outer-box {
+  margin: 8px;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1px solid {{border}};
+  background-image: linear-gradient(to bottom, {{raised}}, {{base}});
+}
+
+#inner-box, #scroll { background-color: transparent; margin: 0; }
+
+#input {
+  margin: 0 0 8px 0;
+  padding: 8px 14px;
+  border-radius: 13px;
+  border: 1px solid {{border}};
+  background-color: {{tile}};
+  background-image: none;
+  color: {{fg}};
+  caret-color: {{accent_lit}};
+}
+#input:focus { border-color: {{accent}}; }
+#input image { color: {{dim}}; }
+
+#entry {
+  padding: 6px 10px;
+  margin: 1px 0;
+  border-radius: 13px;
+  background-color: transparent;
+}
+#entry:hover { background-color: alpha({{fg}}, 0.05); }
+#entry:selected { background-color: alpha({{accent}}, 0.28); }
+
+#text { padding-left: 10px; font-weight: normal; color: {{fg}}; background-color: transparent; }
+#entry:selected #text { color: {{bright}}; }
+#entry image, image { padding-right: 10px; background-color: transparent; }

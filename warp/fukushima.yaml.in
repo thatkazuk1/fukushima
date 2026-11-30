@@ -1,0 +1,26 @@
+# Written by Fukushima (scripts/app-theme.py). Do not edit: each palette change replaces it.
+name: Fukushima
+accent: '{{accent}}'
+cursor: '{{accent_lit}}'
+background: '{{base}}'
+foreground: '{{fg}}'
+details: {{details}}
+terminal_colors:
+  normal:
+    black: '{{tile}}'
+    red: '{{red}}'
+    green: '{{green}}'
+    yellow: '{{yellow}}'
+    blue: '{{accent}}'
+    magenta: '{{magenta}}'
+    cyan: '{{cyan}}'
+    white: '{{subtle}}'
+  bright:
+    black: '{{faint}}'
+    red: '{{red_lit}}'
+    green: '{{green_lit}}'
+    yellow: '{{yellow_lit}}'
+    blue: '{{accent_lit}}'
+    magenta: '{{magenta_lit}}'
+    cyan: '{{cyan_lit}}'
+    white: '{{fg}}'
