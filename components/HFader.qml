@@ -35,6 +35,15 @@ Item {
 
     readonly property real clamped: Math.max(0, Math.min(1, value))
 
+    /**
+     * The value that the fill and the tick draw. The animation is on this value,
+     * not on the fill width. A width animation retargets on every frame while
+     * the pill morphs, so the fill lags behind the track and sticks out past the
+     * card. With the value animated, the geometry follows the track at once.
+     */
+    property real shown: clamped
+    Behavior on shown { enabled: !dragArea.pressed; NumberAnimation { duration: Motion.fast } }
+
     Rectangle {
         id: track
         anchors.left: parent.left
@@ -50,25 +59,23 @@ Item {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
-            width: parent.width * root.clamped
+            width: parent.width * root.shown
             radius: parent.radius
             gradient: Gradient {
                 orientation: Gradient.Horizontal
                 GradientStop { position: 0.0; color: root.on ? Theme.vermBurn : Theme.vermDimDeep }
                 GradientStop { position: 1.0; color: root.on ? Theme.vermLit : Theme.vermDim }
             }
-            Behavior on width { enabled: !dragArea.pressed; NumberAnimation { duration: Motion.fast } }
         }
 
         Rectangle {
             id: tick
-            x: Math.max(0, Math.min(track.width - width, track.width * root.clamped - width / 2))
+            x: Math.max(0, Math.min(track.width - width, track.width * root.shown - width / 2))
             anchors.verticalCenter: parent.verticalCenter
             width: 2.5 * root.s
             height: 11 * root.s
             radius: 2 * root.s
             color: Theme.tickRest
-            Behavior on x { enabled: !dragArea.pressed; NumberAnimation { duration: Motion.fast } }
         }
 
         MouseArea {
