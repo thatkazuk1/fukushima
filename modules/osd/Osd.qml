@@ -30,7 +30,8 @@ Item {
 
     Timer {
         id: wsRevealTimer
-        interval: 200
+        // Long enough for the liquid marker move to end before the numbers appear.
+        interval: 650
         onTriggered: root.wsReveal = 1
     }
 

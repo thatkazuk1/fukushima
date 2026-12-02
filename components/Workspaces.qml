@@ -133,6 +133,26 @@ Item {
         return Qt.point(slotCenterX(Math.max(0, activeIndex)), height / 2);
     }
 
+    /** The active workspace of the last move, so a switch knows where it starts. */
+    property string lastName: ""
+
+    /**
+     * Start the liquid move after a switch. It runs on the next tick, because
+     * rebuild() sets `activeName` before it sets `range`. Reduced motion, number
+     * mode and a first load keep the plain slide.
+     */
+    function flow() {
+        const from = range.indexOf(parseInt(lastName));
+        const to = activeIndex;
+        lastName = activeName;
+        if (from < 0 || to < 0 || from === to || Flags.reduceMotion || rev > 0.05)
+            return;
+        liquid.run(slotCenterX(from), slotCenterX(to));
+    }
+
+    onActiveNameChanged: Qt.callLater(flow)
+    onRevChanged: if (rev > 0.05) liquid.stop()
+
     property int bootTries: 0
 
     /**
@@ -238,6 +258,8 @@ Item {
 
                 Rectangle {
                     id: mark
+                    // The liquid marker stands in for the active mark during a move.
+                    visible: !(slot.isActive && liquid.running)
                     anchors.centerIn: parent
                     width: parent.width
                     height: (workspaces.dotW
@@ -286,5 +308,15 @@ Item {
                 }
             }
         }
+    }
+
+    LiquidMarker {
+        id: liquid
+        s: workspaces.s
+        dotW: workspaces.dotW
+        stickW: workspaces.stickW
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
     }
 }

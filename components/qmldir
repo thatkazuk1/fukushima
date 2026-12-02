@@ -4,6 +4,7 @@ GlyphIcon GlyphIcon.qml
 HeatHold HeatHold.qml
 HFader HFader.qml
 KbLayout KbLayout.qml
+LiquidMarker LiquidMarker.qml
 LinkToggle LinkToggle.qml
 Marquee Marquee.qml
 MusicBars MusicBars.qml

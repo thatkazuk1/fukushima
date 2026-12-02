@@ -40,7 +40,7 @@ This is a fork of amanhex's **Ukishima** (浮島, *"floating island"*) — the n
 
 ### The pill
 
-- **Dynamic island:** one morphing pill for each monitor, with a bead cursor and smooth morph animations.
+- **Dynamic island:** one morphing pill for each monitor, with a bead cursor and smooth morph animations. On a workspace switch, the active dot flows to its new place like liquid. Reduced motion turns this off.
 - **Four collapsed faces:** minimal, classic, system and strip.
 - **Surfaces:** launcher, calendar, weather, media, sound, screen, wallpaper picker, screen recorder, clipboard history, wifi, bluetooth, battery, power menu, system monitor, usage limits, notification inbox, minimized-window stash, OSD and toasts.
 - **Settings hub:** Appearance holds the display, theme, font, interface and update pages.
