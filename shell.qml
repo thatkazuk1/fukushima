@@ -195,13 +195,13 @@ ShellRoot {
          * user pressed on, not whatever the compositor calls active afterwards.
          */
         function minimizeWindow(addr: string): void {
-            Hyprland.dispatch('movetoworkspacesilent special:minimized,address:' + addr);
+            Hypr.moveToWorkspace(addr, "special:minimized", false);
         }
         function restoreWindow(arg: string): void {
             var p = arg.split("|");
             if (p.length < 2 || p[0].length === 0)
                 return;
-            Hyprland.dispatch('movetoworkspace ' + p[1] + ',address:' + p[0]);
+            Hypr.moveToWorkspace(p[0], p[1], true);
         }
     }
 
