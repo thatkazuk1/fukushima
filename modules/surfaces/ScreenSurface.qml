@@ -12,7 +12,7 @@ import "../../components"
  * 画 DISPLAY surface: the screen counterpart to the audio Mixer. Brightness for
  * the focused output (ddcutil for external panels, brightnessctl for the built-in
  * one), screen vibrance (nvibrant), a live monitor-scale preset pushed straight
- * to Hyprland, the night-light toggle and the keep-awake lock, and a list of
+ * to Hyprland, the night-light and keep-awake face buttons, and a list of
  * every connected output that switches focus on tap. Opened from the monitor
  * icon in the pill's hover row; re-probes the hardware each time it opens.
  *
@@ -208,10 +208,10 @@ SettingsSurface {
         r.push({ item: scaleRow, kind: "seg", vals: root.scalePresets,
             get: function () { return root.scaleChoice; },
             set: function (v) { root.applyScale(v); } });
-        r.push({ item: nlRow, kind: "toggle",
+        r.push({ item: nlBtn, kind: "toggle",
             get: function () { return Flags.nightLightMode !== "off"; },
             set: function (v) { NightLight.setMode(v ? "on" : "off"); } });
-        r.push({ item: awakeRow, kind: "toggle",
+        r.push({ item: awakeBtn, kind: "toggle",
             get: function () { return Flags.keepAwake; },
             set: function (v) { Flags.keepAwake = v; } });
         return r;
@@ -299,30 +299,25 @@ SettingsSurface {
 
         SectionLabel { s: root.s; text: "Screen" }
 
-        SettingsRow {
-            id: nlRow
-            surface: root
-            name: "Night light"
-            icon: "moon"
+        FaceRow {
+            id: faceRow
+            s: root.s
+            width: content.width
 
-            LinkToggle {
-                s: root.s
-                on: Flags.nightLightMode !== "off"
-                onToggled: NightLight.setMode(Flags.nightLightMode === "off" ? "on" : "off")
+            FaceButton {
+                id: nlBtn
+                surface: root
+                icon: "moon"
+                label: "Night light"
+                active: Flags.nightLightMode !== "off"
             }
-        }
 
-        SettingsRow {
-            id: awakeRow
-            surface: root
-            name: "Keep awake"
-            icon: "awake"
-            last: true
-
-            LinkToggle {
-                s: root.s
-                on: Flags.keepAwake
-                onToggled: Flags.keepAwake = !Flags.keepAwake
+            FaceButton {
+                id: awakeBtn
+                surface: root
+                icon: "awake"
+                label: "Keep awake"
+                active: Flags.keepAwake
             }
         }
 

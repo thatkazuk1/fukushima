@@ -10,6 +10,8 @@ MusicBars MusicBars.qml
 PillSurface PillSurface.qml
 SearchField SearchField.qml
 Dropdown Dropdown.qml
+FaceButton FaceButton.qml
+FaceRow FaceRow.qml
 FaderRow FaderRow.qml
 SectionLabel SectionLabel.qml
 SettingsHeader SettingsHeader.qml
