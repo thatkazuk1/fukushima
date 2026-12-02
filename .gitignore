@@ -19,3 +19,7 @@ __pycache__/
 
 # Docs are untracked for now — kept on disk, not in the repo.
 /docs/
+
+# Agent files are private.
+/CLAUDE.md
+/.claude/
