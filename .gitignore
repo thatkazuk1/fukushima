@@ -23,3 +23,4 @@ __pycache__/
 # Agent files are private.
 /CLAUDE.md
 /.claude/
+/.dispatch/
