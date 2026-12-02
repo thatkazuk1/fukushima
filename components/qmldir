@@ -22,6 +22,7 @@ Tooltip Tooltip.qml
 RingGauge RingGauge.qml
 ProviderMark ProviderMark.qml
 Tray Tray.qml
+UrgentDot UrgentDot.qml
 UsageGlyph UsageGlyph.qml
 WheelScroller WheelScroller.qml
 WifiGlyph WifiGlyph.qml

@@ -224,11 +224,15 @@ Item {
 
                 readonly property string wsName: String(modelData)
                 readonly property bool isActive: workspaces.activeName === wsName
+                // A window here asked for attention while this workspace is out of sight.
+                readonly property bool urgent: !slot.isActive && Urgent.has(slot.modelData)
                 readonly property real rev: workspaces.rev
+                // An urgent dot is larger, so it stands out in every palette.
+                readonly property real bump: slot.urgent ? 1.7 : 1
 
                 Layout.preferredWidth: slot.isActive
                     ? workspaces.stickW + (workspaces.numActiveW - workspaces.stickW) * slot.rev
-                    : workspaces.dotW + (workspaces.numDotW - workspaces.dotW) * slot.rev
+                    : (workspaces.dotW + (workspaces.numDotW - workspaces.dotW) * slot.rev) * slot.bump
                 Layout.preferredHeight: 22 * workspaces.s
                 Behavior on Layout.preferredWidth { NumberAnimation { duration: Motion.fast; easing.type: Motion.easeStandard } }
 
@@ -236,22 +240,27 @@ Item {
                     id: mark
                     anchors.centerIn: parent
                     width: parent.width
-                    height: workspaces.dotW
-                        + ((slot.isActive ? workspaces.numActiveW : workspaces.dotW) - workspaces.dotW) * slot.rev
+                    height: (workspaces.dotW
+                        + ((slot.isActive ? workspaces.numActiveW : workspaces.dotW) - workspaces.dotW) * slot.rev)
+                        * slot.bump
                     radius: height / 2
-                    color: slot.isActive ? Theme.vermLit : Theme.cream
+                    color: slot.isActive ? Theme.vermLit : (slot.urgent ? Theme.flameGlow : Theme.cream)
                     opacity: slot.isActive
                         ? 1.0
-                        : (area.containsMouse ? 0.7 : 0.3) * (1 - slot.rev)
-                    Behavior on opacity { NumberAnimation { duration: Motion.fast } }
+                        : (slot.urgent ? (0.7 + 0.3 * Urgent.pulse) * (1 - 0.5 * slot.rev)
+                            : (area.containsMouse ? 0.7 : 0.3) * (1 - slot.rev))
+                    // The pulse already animates an urgent dot. A Behavior would restart on
+                    // every pulse step and hold the opacity where it was.
+                    Behavior on opacity { enabled: !slot.urgent; NumberAnimation { duration: Motion.fast } }
                 }
 
                 Text {
                     anchors.centerIn: parent
                     visible: slot.rev > 0.01
-                    opacity: slot.isActive ? slot.rev : slot.rev * 0.34
+                    opacity: slot.isActive ? slot.rev
+                        : (slot.urgent ? slot.rev * (0.6 + 0.4 * Urgent.pulse) : slot.rev * 0.34)
                     text: slot.wsName
-                    color: slot.isActive ? Theme.bright : Theme.cream
+                    color: slot.isActive ? Theme.bright : (slot.urgent ? Theme.flameGlow : Theme.cream)
                     font.family: Theme.font
                     font.pixelSize: 11 * workspaces.s
                     font.weight: Font.DemiBold

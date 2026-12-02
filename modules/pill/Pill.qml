@@ -261,8 +261,9 @@ Item {
     readonly property real stripFixedW: stripDay.implicitWidth + stripTime.implicitWidth
         + stripWs.implicitWidth + stripLay.implicitWidth + stripBat.implicitWidth
         + (stripUsage.visible ? stripUsage.implicitWidth : 0)
+        + (stripUrgent.visible ? stripUrgent.width : 0)
     /** Gaps between the fixed strip sections; the usage glyph adds one. */
-    readonly property int stripGaps: 4 + (stripUsage.visible ? 1 : 0)
+    readonly property int stripGaps: 4 + (stripUsage.visible ? 1 : 0) + (stripUrgent.visible ? 1 : 0)
 
     readonly property real stripFaceW: {
         let w = 2 * stripPad + stripFixedW + stripGaps * stripGap;
@@ -1251,6 +1252,11 @@ Item {
                 font.weight: Font.DemiBold
                 font.features: { "tnum": 1 }
             }
+            UrgentDot {
+                id: stripUrgent
+                anchors.verticalCenter: parent.verticalCenter
+                s: pill.s
+            }
             Text {
                 id: stripLay
                 anchors.verticalCenter: parent.verticalCenter
@@ -1458,6 +1464,11 @@ Item {
                     font.weight: Font.DemiBold
                     font.features: { "tnum": 1 }
                 }
+            }
+            UrgentDot {
+                visible: Urgent.any && pill.specialView === ""
+                anchors.verticalCenter: parent.verticalCenter
+                s: pill.s
             }
             Text {
                 visible: pill.specialView !== ""

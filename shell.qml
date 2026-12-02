@@ -48,6 +48,7 @@ ShellRoot {
         void BatteryAlerts.armed;
         void UpdateToast.armed;
         void Usage.armed;
+        void Urgent.armed;
         void AppTheme.armed;
         void WindowGuard.armed;
         // Pin Gcal so its refresh timer runs and an in-progress account link

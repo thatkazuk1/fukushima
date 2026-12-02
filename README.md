@@ -54,6 +54,7 @@ This is a fork of amanhex's **Ukishima** (浮島, *"floating island"*) — the n
 - **Palettes:** fixed light and dark palettes, a palette from the wallpaper, or a manual hue. A wallpaper change or a manual hue also updates the `ghostty` and `fastfetch` colours.
 - **Screen recorder:** `gpu-screen-recorder` with a window or region picker, countdown, quality presets, audio and a strip of recent clips.
 - **Weather:** Open-Meteo current, hourly and five-day forecast. You can set the location, or the shell finds it from your IP address.
+- **Urgent windows:** when a window on a hidden workspace asks for attention, its workspace dot grows and pulses. The collapsed pill shows a pulsing dot. The mark ends when you see the workspace or focus the window. Hyprland can also focus such a window for you. Set `focus_on_activate = true` in the `misc` block of your Hyprland config.
 - **Google Calendar:** read-only events from one or more accounts, beside your local events. See [Google Calendar](#google-calendar).
 - **Extras:** night light, music visualiser, game mode, quick-record keybind, keep-awake, an in-app updater, and a window guard. The guard moves a floating window that is far off screen back to its monitor, so that the Hyprshell ALT+TAB switcher keeps working.
 
