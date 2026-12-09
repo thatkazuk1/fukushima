@@ -91,12 +91,7 @@ Row {
                 anchors.margins: -3 * root.s
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    var addr = chip.modelData.address;
-                    if (addr.indexOf("0x") !== 0)
-                        addr = "0x" + addr;
-                    Hyprland.dispatch('movetoworkspace ' + root.restoreWorkspace() + ',address:' + addr);
-                }
+                onClicked: Hypr.moveToWorkspace(chip.modelData.address, root.restoreWorkspace(), true)
             }
 
             Tooltip {
