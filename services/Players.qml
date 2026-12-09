@@ -129,7 +129,7 @@ Singleton {
         }
     }
 
-    readonly property bool has: active !== null
+    readonly property bool has: active !== null && !isIdle(active)
     readonly property bool playing: has && active.isPlaying
     /** Falls back to the service label so a titleless DRM stream still reads as its site. */
     readonly property string title: has ? refineTitle(active, active.trackTitle || labelOf(active)) : ""
