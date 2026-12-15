@@ -22,6 +22,12 @@ PillSurface {
 
     readonly property real desiredW: 330 * s
 
+    function notificationText(n) {
+        var summary = (n.summary || "").replace(/\r\n|[\r\n\u2028\u2029]/g, " ");
+        var body = (n.body || "").replace(/\r\n|[\r\n\u2028\u2029]/g, " ");
+        return summary && body ? summary + " · " + body : summary || body;
+    }
+
     /**
      * Row-soul focus registry. Each hoverable row reports itself here; the bead
      * docks as a glowing seam at the left edge of the focused row and hides
@@ -185,7 +191,7 @@ PillSurface {
             anchors.right: nrowRight.left
             anchors.rightMargin: 8 * root.s
             anchors.verticalCenter: parent.verticalCenter
-            text: nrow.n.body.length > 0 ? nrow.n.body : nrow.n.summary
+            text: root.notificationText(nrow.n)
             color: nrow.critical ? Theme.cream : Theme.subtle
             font.family: Theme.font
             font.pixelSize: 10.5 * root.s
@@ -546,9 +552,7 @@ PillSurface {
                                     anchors.right: headX.left
                                     anchors.rightMargin: 8 * root.s
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: group.modelData.preview.body.length > 0
-                                        ? group.modelData.preview.body
-                                        : group.modelData.preview.summary
+                                    text: root.notificationText(group.modelData.preview)
                                     color: Theme.dim
                                     font.family: Theme.font
                                     font.pixelSize: 10 * root.s

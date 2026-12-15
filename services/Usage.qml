@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../lib/usage.js" as UsageLib
 
 /**
  * LLM usage limits for the pill. The `llm-usage` collector (a separate tool)
@@ -22,8 +23,8 @@ import Quickshell.Io
  *
  * Warnings fire once at 80, 95 and 100 percent for each window. The first read
  * after a shell start only sets the latches, so a shell reload at 90 percent
- * does not repeat a warning that already fired. A latch re-arms when the window
- * resets or the percent falls below the level.
+ * does not repeat a warning that already fired. A latch clears when the window
+ * resets or the percent falls below 80.
  *
  * A lazy singleton: `void Usage.armed` from the shell's Component.onCompleted
  * starts the watcher.
@@ -257,40 +258,23 @@ Singleton {
     property var queue: []
 
     function levelFor(pct) {
-        var l = 0;
-        for (var i = 0; i < levels.length; i++) {
-            if (pct >= levels[i])
-                l = levels[i];
-        }
-        return l;
+        return UsageLib.levelFor(pct, levels);
     }
 
     function checkAlerts(rows) {
-        var next = {};
-        for (var i = 0; i < rows.length; i++) {
-            var p = rows[i];
-            if (p.status !== "ok")
-                continue;
-            for (var j = 0; j < p.windows.length; j++) {
-                var w = p.windows[j];
-                var key = p.id + ":" + w.key;
-                var lvl = levelFor(w.pct);
-                var prev = latches[key];
-                var prevLvl = (prev && prev.resetsAt === w.resetsAt) ? prev.level : 0;
-                if (baselined && lvl > prevLvl) {
-                    var reset = resetIn(w.resetsAt);
-                    queue.push({ urgency: lvl >= 95 ? "critical" : "normal",
-                                 summary: p.name + " " + w.label + " limit at " + Math.round(w.pct) + "%",
-                                 body: (lvl >= 100 ? "The limit is reached. " : "")
-                                     + (reset.length > 0 ? reset + "." : "") });
-                }
-                next[key] = { level: lvl, resetsAt: w.resetsAt };
-            }
+        var result = UsageLib.checkAlerts(rows, latches, baselined, levels);
+        for (var i = 0; i < result.alerts.length; i++) {
+            var alert = result.alerts[i];
+            var p = alert.provider;
+            var w = alert.window;
+            var lvl = alert.level;
+            var reset = resetIn(w.resetsAt);
+            queue.push({ urgency: lvl >= 95 ? "critical" : "normal",
+                         summary: p.name + " " + w.label + " limit at " + Math.round(w.pct) + "%",
+                         body: (lvl >= 100 ? "The limit is reached. " : "")
+                             + (reset.length > 0 ? reset + "." : "") });
         }
-        // A window the file no longer lists keeps its old latch, so a short
-        // outage does not repeat a warning that already fired.
-        Object.keys(latches).forEach(function(k) { if (!next[k]) next[k] = latches[k]; });
-        latches = next;
+        latches = result.latches;
         baselined = true;
         if (queue.length > 0 && !drain.running)
             drain.start();
