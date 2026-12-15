@@ -268,6 +268,7 @@ The shell only reads `$XDG_STATE_HOME/llm-usage/usage.json` (default `~/.local/s
 - A card line shows the highest window of its period. When a period has two or more windows, a hover hint lists each window.
 - A window can set its own `label` name. The hint and the warnings use it.
 - `resets_at` is optional. A window without it shows a dash.
+- A warning fires once for each level and each window. A `resets_at` that moves by one hour or less counts as the same window, so a small shift does not repeat a warning.
 - Write the file atomically. If the file is older than 10 minutes, the shell shows the data as stale.
 
 ### Google Calendar
