@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import "../../config"
@@ -123,10 +122,9 @@ SettingsSurface {
     // --- scale ---------------------------------------------------------
 
     /**
-     * Live scale of the focused output. Quickshell's Hyprland monitor model is
-     * not refreshed by a `keyword monitor` change, so the seg would snap back to
-     * a stale value — this is read straight from `hyprctl monitors -j` instead,
-     * on open, on focus change, and after we push a new scale.
+     * The Quickshell Hyprland monitor model keeps the old scale after a live monitor change.
+     * Read the scale with `hyprctl monitors -j` when the surface opens,
+     * when focus changes, and after a scale change.
      */
     property real liveScale: 0
 
@@ -159,10 +157,9 @@ SettingsSurface {
     }
 
     /**
-     * Hyprland fires no event for a `keyword monitor` scale change, so while the
-     * surface is open the applied scale is re-read on a slow poll — this also
-     * reconciles the optimistic value set in applyScale() with whatever factor
-     * Hyprland actually settled on (it nudges to a pixel-divisible one).
+     * Hyprland sends no event for a live monitor change.
+     * Read the scale at intervals while the surface is open.
+     * This check replaces the value from applyScale() with the scale that Hyprland uses.
      */
     Timer {
         running: root.active
@@ -191,8 +188,7 @@ SettingsSurface {
     function applyScale(v) {
         if (root.focusedName === "")
             return;
-        Quickshell.execDetached(["hyprctl", "keyword", "monitor",
-            root.focusedName + ",preferred,auto," + String(v)]);
+        Hypr.setMonitorScale(root.focusedName, v);
         // Reflect the pick straight away; the poll reconciles it with the factor
         // Hyprland actually settled on a moment later.
         root.liveScale = v;
@@ -392,7 +388,7 @@ SettingsSurface {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Hyprland.dispatch("focusmonitor " + dRow.modelData.name)
+                    onClicked: Hypr.focusMonitor(dRow.modelData.name)
                 }
             }
         }

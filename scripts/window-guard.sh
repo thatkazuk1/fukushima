@@ -17,6 +17,25 @@ set -u
 # 16-bit limit is 32767. Keep a margin so a window near the limit is also fixed.
 limit=32000
 
+lua=
+move_window() {
+    local addr="$1" tx="$2" ty="$3"
+
+    # Check the command syntax only when the first window needs a move.
+    if [ -z "$lua" ]; then
+        lua=0
+        if [ "$(hyprctl repl 'return type(hl.config)' </dev/null 2>&1)" = function ]; then
+            lua=1
+        fi
+    fi
+
+    if [ "$lua" = 1 ]; then
+        hyprctl dispatch "hl.dsp.window.move({ x = $tx, y = $ty, window = \"address:$addr\" })" </dev/null >/dev/null 2>&1
+    else
+        hyprctl dispatch movewindowpixel "exact $tx $ty,address:$addr" </dev/null >/dev/null 2>&1
+    fi
+}
+
 clients=$(hyprctl clients -j 2>/dev/null) || exit 0
 monitors=$(hyprctl monitors -j 2>/dev/null) || exit 0
 [ -n "$clients" ] && [ -n "$monitors" ] || exit 0
@@ -37,7 +56,7 @@ jq -rn --argjson c "$clients" --argjson m "$monitors" --argjson lim "$limit" '
     | @tsv
 ' | while IFS=$'\t' read -r addr floating class fx fy tx ty; do
     if [ "$floating" = true ]; then
-        hyprctl dispatch movewindowpixel "exact $tx $ty,address:$addr" >/dev/null 2>&1
+        move_window "$addr" "$tx" "$ty"
         printf 'moved\t%s\t%s,%s\t%s,%s\n' "$class" "$fx" "$fy" "$tx" "$ty"
     else
         printf 'skipped\t%s\t%s,%s\ttiled\n' "$class" "$fx" "$fy"

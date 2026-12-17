@@ -127,7 +127,7 @@ Actively developed. CI runs the pure-JS logic tests and `qmllint` on each push t
 ### Technology Stack
 
 - **[Quickshell](https://quickshell.outfoxxed.me) 0.3.0+** — the shell runtime, on Qt 6. It needs the Hyprland, Wayland, Io and Polkit service modules. Development uses 0.3.2.
-- **[Hyprland](https://hypr.land)** — the Wayland compositor (developed on 0.56.1, works across recent 0.4x/0.5x). Talked to over `hyprctl` IPC.
+- **[Hyprland](https://hypr.land)** — the Wayland compositor (developed on 0.56.1, works across recent 0.4x/0.5x). Talked to over `hyprctl` IPC. The shell detects if the compositor uses a hyprlang or a Lua config, and sends its commands in the matching syntax.
 - **QML** — the entire shell; no compiled component and no build step.
 - **Bash** — the helper scripts under `scripts/`, started by Quickshell's `Process`.
 - **Python 3** — `scripts/wallcolors.py` (palettes), `scripts/app-theme.py` (themes for other apps) and `scripts/gcal.py` (Google Calendar).
@@ -160,7 +160,9 @@ exec-once = quickshell --config ~/.local/share/quickshell/fukushima
 
 ```lua
 -- Lua
-hl.exec_cmd("quickshell --config ~/.local/share/quickshell/fukushima")
+hl.on("hyprland.start", function()
+    hl.exec_cmd("quickshell --config ~/.local/share/quickshell/fukushima")
+end)
 ```
 
 Or launch it manually:
@@ -233,7 +235,13 @@ An open app gets a new accent at a different time:
 For Qt, install `qt5ct` and `qt6ct`. Add this line to your Hyprland config, then log in again:
 
 ```conf
+# hyprlang (.conf)
 env = QT_QPA_PLATFORMTHEME,qt6ct:qt5ct
+```
+
+```lua
+-- Lua
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct:qt5ct")
 ```
 
 The Qt theme changes Qt Widgets apps. Qt Quick apps keep their own colours.

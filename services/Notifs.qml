@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import "../config"
 
@@ -132,9 +133,20 @@ Singleton {
         if (!n) return;
         var token = String(n.desktopEntry && n.desktopEntry.length ? n.desktopEntry : (n.appName || "")).toLowerCase();
         if (token.length === 0) return;
-        Quickshell.execDetached(["sh", "-c",
-            "addr=$(hyprctl clients -j | jq -r --arg q \"$1\" 'first(.[] | select(((.class | if . then ascii_downcase else \"\" end) | contains($q)) or ((.initialClass | if . then ascii_downcase else \"\" end) | contains($q))) | .address)'); [ -n \"$addr\" ] && hyprctl dispatch focuswindow \"address:$addr\"",
+        windowLookup.exec(["sh", "-c",
+            "hyprctl clients -j | jq -r --arg q \"$1\" 'first(.[] | select(((.class | if . then ascii_downcase else \"\" end) | contains($q)) or ((.initialClass | if . then ascii_downcase else \"\" end) | contains($q))) | .address)'",
             "sh", token]);
+    }
+
+    Process {
+        id: windowLookup
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var address = this.text.trim();
+                if (address.length > 0)
+                    Hypr.focusWindow(address);
+            }
+        }
     }
 
     /**
