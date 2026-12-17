@@ -138,7 +138,7 @@ Actively developed. CI runs the pure-JS logic tests and `qmllint` on each push t
 - **[Open-Meteo](https://open-meteo.com)** — weather forecast (no API key; IP geolocation fallback via their companion service).
 - **[Wallhaven](https://wallhaven.cc)** — the online wallpaper browse/search. Thumbnails are streamed from Wallhaven's CDN straight to QML and never touch disk.
 - **GitHub** — the in-app updater pulls the latest commit of this repo.
-- **[Google Calendar API](https://developers.google.com/calendar)** — optional and read-only. You supply your own OAuth client. `scripts/gcal.py` stores the events on your machine.
+- **[Google Calendar API](https://developers.google.com/calendar)** — optional and read-only. You supply your own OAuth client. `scripts/gcal.py` keeps the events in memory and stores only the sign-in tokens on your machine.
 - **[LobeHub icons](https://github.com/lobehub/lobe-icons)** — the provider marks (MIT). See [`assets/marks/SOURCE.md`](assets/marks/SOURCE.md).
 
 ## Installation & Development
@@ -276,8 +276,8 @@ The shell only reads `$XDG_STATE_HOME/llm-usage/usage.json` (default `~/.local/s
 Do the client setup once in the [Google Cloud console](https://console.cloud.google.com/):
 
 1. Create a project and enable the **Google Calendar API**.
-2. Configure the consent screen as **External**. Keep it in **Testing** mode.
-3. Add each Google address that you want to connect as a test user.
+2. Configure the consent screen as **External**. In **Testing** mode, Google ends each login after 7 days, so publish the app (**In production**) to keep the login.
+3. In **Testing** mode, add each Google address that you want to connect as a test user.
 4. Create an **OAuth client ID** of the type **Desktop app**.
 
 Then link your accounts:
@@ -287,7 +287,7 @@ Then link your accounts:
 3. Paste the client ID and client secret, then click **Connect with Google**.
 4. Approve the access in the browser.
 
-Google shows an "unverified app" screen for a client in Testing mode.
+The app asks for four permissions: `openid`, `email`, `calendar.calendarlist.readonly` (the list of your calendars) and `calendar.events.readonly` (the events). It never changes your calendar. Google shows an "unverified app" screen for a client that Google has not verified.
 
 ### Development
 
