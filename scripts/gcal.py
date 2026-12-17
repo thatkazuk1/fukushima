@@ -52,7 +52,17 @@ TOKEN_URI = "https://oauth2.googleapis.com/token"
 REVOKE_URI = "https://oauth2.googleapis.com/revoke"
 CAL_LIST_URI = "https://www.googleapis.com/calendar/v3/users/me/calendarList"
 EVENTS_URI = "https://www.googleapis.com/calendar/v3/calendars/{cal}/events"
-SCOPES = "openid email https://www.googleapis.com/auth/calendar.readonly"
+# The two Calendar scopes are the narrowest that cover the two API calls below:
+# calendarList.list needs calendar.calendarlist.readonly, and events.list needs
+# calendar.events.readonly. openid and email give the account address.
+SCOPES = " ".join(
+    (
+        "openid",
+        "email",
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+        "https://www.googleapis.com/auth/calendar.events.readonly",
+    )
+)
 
 STATE_DIR = os.path.join(
     os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"),
